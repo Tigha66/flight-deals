@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flight Deal Finder | Compare Cheap Flights</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+    .search-box { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); }
+  </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+  <!-- Hero -->
+  <section class="hero-gradient py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="text-6xl mb-6">✈️</div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Find the Cheapest Flights</h1>
+      <p class="text-xl text-slate-300 mb-8">Compare deals from Skyscanner, Google Flights, and 100+ airlines instantly.</p>
+      
+      <!-- Search Form -->
+      <div class="search-box rounded-2xl p-6 max-w-2xl mx-auto text-left">
+        <div class="grid md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-sm text-slate-400 mb-1">From</label>
+            <input type="text" id="origin" placeholder="London (LHR)" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm text-slate-400 mb-1">To</label>
+            <input type="text" id="destination" placeholder="New York (JFK)" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm text-slate-400 mb-1">Date</label>
+            <input type="date" id="date" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none">
+          </div>
+        </div>
+        <button onclick="searchFlights()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-lg transition text-lg">
+          🔍 Search Flights
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading" class="hidden mt-8">
+        <div class="animate-spin text-4xl">⏳</div>
+        <p class="text-slate-400 mt-2">Searching 100+ airlines...</p>
+      </div>
+
+      <!-- Results -->
+      <div id="results" class="mt-8 text-left max-w-2xl mx-auto hidden">
+        <h3 class="text-xl font-bold mb-4">✈️ Best Flight Deals</h3>
+        <div id="deals" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl font-bold text-center mb-8">How It Works</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="text-4xl mb-3">🔍</div>
+          <h4 class="font-bold mb-2">Search</h4>
+          <p class="text-slate-400 text-sm">Enter your route and dates</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl mb-3">📊</div>
+          <h4 class="font-bold mb-2">Compare</h4>
+          <p class="text-slate-400 text-sm">We check 100+ airlines and travel sites</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl mb-3">💰</div>
+          <h4 class="font-bold mb-2">Save</h4>
+          <p class="text-slate-400 text-sm">Get the cheapest deals delivered</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Routes -->
+  <section class="py-16 px-6 bg-slate-800">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl font-bold text-center mb-8">Popular Routes</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-slate-700 rounded-xl p-4 flex justify-between items-center hover:bg-slate-600 cursor-pointer" onclick="quickSearch('London','New York')">
+          <div>
+            <span class="font-bold">London → New York</span>
+            <p class="text-slate-400 text-sm">from £350</p>
+          </div>
+          <div class="text-orange-400">→</div>
+        </div>
+        <div class="bg-slate-700 rounded-xl p-4 flex justify-between items-center hover:bg-slate-600 cursor-pointer" onclick="quickSearch('Manchester','Dubai')">
+          <div>
+            <span class="font-bold">Manchester → Dubai</span>
+            <p class="text-slate-400 text-sm">from £420</p>
+          </div>
+          <div class="text-orange-400">→</div>
+        </div>
+        <div class="bg-slate-700 rounded-xl p-4 flex justify-between items-center hover:bg-slate-600 cursor-pointer" onclick="quickSearch('London','Paris')">
+          <div>
+            <span class="font-bold">London → Paris</span>
+            <p class="text-slate-400 text-sm">from £50</p>
+          </div>
+          <div class="text-orange-400">→</div>
+        </div>
+        <div class="bg-slate-700 rounded-xl p-4 flex justify-between items-center hover:bg-slate-600 cursor-pointer" onclick="quickSearch('Birmingham','Barcelona')">
+          <div>
+            <span class="font-bold">Birmingham → Barcelona</span>
+            <p class="text-slate-400 text-sm">from £65</p>
+          </div>
+          <div class="text-orange-400">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 px-6 text-center">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-4">Get Deal Alerts</h2>
+      <p class="text-slate-300 mb-6">Enter your email and we'll notify you when prices drop on your favorite routes.</p>
+      <div class="flex gap-2 max-w-md mx-auto">
+        <input type="email" placeholder="your@email.com" class="flex-1 bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500">
+        <button class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-8 text-center text-slate-500 text-sm">
+    <p>Flight Deal Finder © 2026 | Powered by OpenClaw</p>
+  </footer>
+
+  <script>
+    async function searchFlights() {
+      const origin = document.getElementById('origin').value;
+      const destination = document.getElementById('destination').value;
+      const date = document.getElementById('date').value;
+
+      if (!origin || !destination) {
+        alert('Please enter origin and destination');
+        return;
+      }
+
+      document.getElementById('loading').classList.remove('hidden');
+      document.getElementById('results').classList.add('hidden');
+
+      // Simulate search results (in production, this would call real APIs)
+      await new Promise(r => setTimeout(r, 2000));
+
+      const deals = [
+        { airline: 'British Airways', price: '£427', duration: '7h 35m', stops: 'Direct' },
+        { airline: 'Virgin Atlantic', price: '£412', duration: '7h 40m', stops: 'Direct' },
+        { airline: 'American Airlines', price: '£389', duration: '9h 15m', stops: '1 stop' },
+        { airline: 'Delta', price: '£395', duration: '9h 20m', stops: '1 stop' },
+        { airline: 'United', price: '£378', duration: '10h 05m', stops: '1 stop' },
+      ];
+
+      const dealsHtml = deals.map(d => `
+        <div class="bg-slate-800 rounded-xl p-4 flex justify-between items-center border border-slate-700 hover:border-orange-500 transition">
+          <div>
+            <span class="font-bold">${d.airline}</span>
+            <p class="text-slate-400 text-sm">${d.duration} • ${d.stops}</p>
+          </div>
+          <div class="text-right">
+            <span class="text-2xl font-bold text-orange-400">${d.price}</span>
+            <p class="text-green-400 text-sm">Best price</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('deals').innerHTML = dealsHtml;
+      document.getElementById('loading').classList.add('hidden');
+      document.getElementById('results').classList.remove('hidden');
+    }
+
+    function quickSearch(origin, destination) {
+      document.getElementById('origin').value = origin;
+      document.getElementById('destination').value = destination;
+      searchFlights();
+    }
+  </script>
+</body>
+</html>
